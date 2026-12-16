@@ -1,27 +1,40 @@
-import { world, system, Player, Vector3, Vector2 } from "@minecraft/server";
+import { world, system, WeatherType } from "@minecraft/server";
+import type { Dimension, Vector3 } from "@minecraft/server";
 
-world.beforeEvents.itemUse.subscribe((e) => {
-    const pl = e.source;
-    if (e.itemStack.typeId == "lim:sirens_tears") {
-        const is_mermaid = pl.getProperty("lim:is_mermaid") as boolean;
+const weatherByDimension = new Map<string, WeatherType>();
+const dimensionId = (id: string): string => id.startsWith("minecraft:") ? id : "minecraft:" + id;
+world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
+    weatherByDimension.set(dimensionId(dimension), newWeather);
+});
+function isWetDimension(dimension: Dimension): boolean {
+    const weather = weatherByDimension.get(dimensionId(dimension.id));
+    return weather === WeatherType.Rain || weather === WeatherType.Thunder;
+}
 
-        if (is_mermaid) {
-            system.run(() => { pl.setProperty("lim:is_mermaid", false); });
-        } else {
-            system.run(() => { pl.setProperty("lim:is_mermaid", true); });
-        }
-
-    } else if (e.itemStack.typeId == "lim:elixir") {
-        const color = pl.getProperty("lim:color") as number;
-        system.run(() => { pl.setProperty("lim:color", (color + 1) % 11); });
-    }
+system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
+    itemComponentRegistry.registerCustomComponent("lim:toggle_mermaid", {
+        onUse({ source }) {
+            if (!source.isValid) return;
+            const current = source.getProperty("lim:is_mermaid");
+            if (typeof current === "boolean") source.setProperty("lim:is_mermaid", !current);
+        },
+    });
+    itemComponentRegistry.registerCustomComponent("lim:cycle_fin_color", {
+        onUse({ source }) {
+            if (!source.isValid) return;
+            const current = source.getProperty("lim:color");
+            if (typeof current === "number" && Number.isInteger(current)) {
+                source.setProperty("lim:color", (current + 1) % 12);
+            }
+        },
+    });
 });
 
-const usingPlayers = new Set();
+const usingPlayers = new Set<string>();
 
 world.beforeEvents.itemUse.subscribe((e) => {
     const pl = e.source;
-    if (e.itemStack.typeId == "lim:sea_of_lament") {
+    if (e.itemStack?.typeId == "lim:sea_of_lament") {
         const using_staff = pl.getProperty("lim:using_staff") as boolean;
 
         if (using_staff) {
@@ -33,7 +46,7 @@ world.beforeEvents.itemUse.subscribe((e) => {
 });
 world.afterEvents.itemStopUse.subscribe((e) => {
     const pl = e.source;
-    if (e.itemStack.typeId == "lim:sea_of_lament") {
+    if (e.itemStack?.typeId == "lim:sea_of_lament") {
         const using_staff = pl.getProperty("lim:using_staff") as boolean;
         usingPlayers.delete(pl.id);
         system.run(() => { pl.setProperty("lim:using_staff", true); });
@@ -45,9 +58,9 @@ system.runInterval(() => {
     for (const pl of world.getPlayers()) {
         if (!pl.isValid) continue;
 
-        let mana = pl.getProperty("lim:mana") as number;
-        const is_mermaid = pl.getProperty("lim:is_mermaid") as boolean;
-        if (mana === undefined || isNaN(mana)) mana = 50; // 마나 값이 없을 경우 기본값 설정
+        let mana = pl.getProperty("lim:mana");
+        const is_mermaid = pl.getProperty("lim:is_mermaid");
+        if (typeof is_mermaid !== "boolean" || typeof mana !== "number" || !Number.isFinite(mana)) continue;
 
         // 마나 사용량 (2틱마다 -1)
         if (usingPlayers.has(pl.id)) {
@@ -68,7 +81,7 @@ system.runInterval(() => {
         }
 
         // 물속이거나 비 올 때 추가 회복 (3틱마다 +1)
-        if ((pl.isInWater || pl.dimension.getWeather() !== "Clear") && system.currentTick % 3 === 0) {
+        if ((pl.isInWater || isWetDimension(pl.dimension)) && system.currentTick % 3 === 0) {
             if (mana < 50) mana += 1;
         }
         if (is_mermaid) {
@@ -78,7 +91,7 @@ system.runInterval(() => {
         pl.setProperty("lim:mana", mana); // 변경된 마나 저장
 
     }
-}, 0); // 2틱마다 실행
+}, 1); // 1틱마다 실행
 
 
 

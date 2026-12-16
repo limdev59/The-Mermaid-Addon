@@ -22,7 +22,8 @@
         "fin8": "textures/entity/new_mermaid_fin_purple",
         "fin9": "textures/entity/new_mermaid_fin_pink",
         "fin10": "textures/entity/new_mermaid_fin_white",
-        "fin11": "textures/entity/new_mermaid_fin_black"
+        "fin11": "textures/entity/new_mermaid_fin_black",
+        "fin12": "textures/entity/new_mermaid_fin_gray"
       },
       "geometry": {
         "default": "geometry.humanoid.custom",
@@ -38,6 +39,10 @@
           "variable.hand_bob = 0.0;"
         ],
         "pre_animation": [
+          "v.mainhand_map_or_photo = q.get_equipped_item_name('main_hand') == 'filled_map' || q.get_equipped_item_name('main_hand') == 'photo_item';",
+          "v.offhand_map_or_photo = q.get_equipped_item_name('off_hand') == 'filled_map' || q.get_equipped_item_name('off_hand') == 'photo_item';",
+          "v.two_handed_map = v.mainhand_map_or_photo && q.get_equipped_item_name('off_hand') == '';",
+          "v.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
           "variable.charge_amount = math.clamp((query.main_hand_item_max_duration - (query.main_hand_item_use_duration - query.frame_alpha + 1.0)) / 10.0, 0.0, 1.0f);",
           "variable.helmet_layer_visible = 1.0;",
           "variable.leg_layer_visible = 1.0;",

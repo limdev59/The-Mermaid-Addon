@@ -36,29 +36,29 @@
 				},
 				"wing": {
 					"position": [
-						"-19-6+math.sin(q.life_time*90)*3",
-						100,
+						"-16.704998+math.sin(q.life_time*90)*2.999437",
+						"99.223377-math.sin(q.life_time*90)*0.058121",
 						0
 					]
 				},
 				"wing2": {
 					"position": [
-						0,
-						"119+6-math.sin(q.life_time*90)*3",
+						"0.074082-math.sin(q.life_time*90)*0.00805",
+						"116.002457-math.sin(q.life_time*90)*2.999989",
 						0
 					]
 				},
 				"wing3": {
 					"position": [
-						"-15-3+math.sin(q.life_time*90)*3",
-						"115+3-math.sin(q.life_time*90)*3",
+						"-11.872205+math.sin(q.life_time*90)*3.02964",
+						"111.026524-math.sin(q.life_time*90)*2.970064",
 						0
 					]
 				},
 				"wing4": {
 					"position": [
-						"-13-6+math.sin(q.life_time*90)*3",
-						"86-3+math.sin(q.life_time*90)*3",
+						"-13.191599+math.sin(q.life_time*90)*3.050722",
+						"87.126543+math.sin(q.life_time*90)*2.948405",
 						0
 					]
 				},
@@ -70,7 +70,7 @@
 					],
 					"position": [
 						0,
-						100,
+						98.7,
 						0
 					],
 					"scale": 0.6
@@ -83,7 +83,7 @@
 					],
 					"position": [
 						-20.5,
-						120.1,
+						118.80000000000001,
 						0.9
 					],
 					"scale": 0.313
@@ -98,14 +98,14 @@
 				},
 				"item": {
 					"rotation": [
-						"84.1932+73",
-						"6.4444-6",
-						"98.5314-129"
+						"157.1932",
+						"0.4443999999999999",
+						"-30.468599999999995"
 					],
 					"position": [
-						"-7-15",
-						"20+17",
-						"21-10"
+						"-22",
+						"37",
+						"11"
 					],
 					"scale": 0.3
 				},
@@ -125,29 +125,29 @@
 				},
 				"wing": {
 					"position": [
-						"-19-6+math.sin(q.life_time*90)*3",
-						100,
+						"-16.704998+math.sin(q.life_time*90)*2.999437",
+						"99.223377-math.sin(q.life_time*90)*0.058121",
 						0
 					]
 				},
 				"wing2": {
 					"position": [
-						0,
-						"119+6-math.sin(q.life_time*90)*3",
+						"0.074082-math.sin(q.life_time*90)*0.00805",
+						"116.002457-math.sin(q.life_time*90)*2.999989",
 						0
 					]
 				},
 				"wing3": {
 					"position": [
-						"-15-3+math.sin(q.life_time*90)*3",
-						"115+3-math.sin(q.life_time*90)*3",
+						"-11.872205+math.sin(q.life_time*90)*3.02964",
+						"111.026524-math.sin(q.life_time*90)*2.970064",
 						0
 					]
 				},
 				"wing4": {
 					"position": [
-						"-13-6+math.sin(q.life_time*90)*3",
-						"86-3+math.sin(q.life_time*90)*3",
+						"-13.191599+math.sin(q.life_time*90)*3.050722",
+						"87.126543+math.sin(q.life_time*90)*2.948405",
 						0
 					]
 				},
@@ -159,7 +159,7 @@
 					],
 					"position": [
 						0,
-						100,
+						98.7,
 						0
 					],
 					"scale": 0.6
@@ -172,7 +172,7 @@
 					],
 					"position": [
 						-20.5,
-						120.1,
+						118.80000000000001,
 						1.3
 					],
 					"scale": 0.313

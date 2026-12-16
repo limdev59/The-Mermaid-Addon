@@ -1,0 +1,36 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.mermaid_staff_visual": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"shell": "Material.alpha"
+				},
+				{
+					"mermaid_staff_trim": "Material.trim"
+				},
+				{
+					"mermaid_staff_shell_facet": "Material.trim"
+				},
+				{
+					"handle": "Material.trim"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"test": false
+				}
+			]
+		}
+	}
+}

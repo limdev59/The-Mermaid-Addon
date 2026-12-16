@@ -4,22 +4,22 @@
   "texture_data": {
     "mag": {
       "textures": [
-        "textures/items/magic_circle"
+        "textures/items/inventory/magic_circle"
       ]
     },
     "anc": {
       "textures": [
-        "textures/items/ancient_pattern"
+        "textures/items/inventory/ancient_pattern"
       ]
     },
     "dia": {
       "textures": [
-        "textures/items/diadem"
+        "textures/items/inventory/diadem"
       ]
     },
     "ete": {
       "textures": [
-        "textures/items/eternity_fin"
+        "textures/items/inventory/eternity_fin"
       ]
     },
     "toc": {
@@ -29,17 +29,17 @@
     },
     "mel": {
       "textures": [
-        "textures/items/elixir"
+        "textures/items/inventory/elixir"
       ]
     },
     "sirens_tears": {
       "textures": [
-        "textures/items/sirens_tears"
+        "textures/items/inventory/sirens_tears"
       ]
     },
     "sea_of_lament": {
       "textures": [
-        "textures/items/staff_icon"
+        "textures/items/inventory/sea_of_lament"
       ]
     }
   }

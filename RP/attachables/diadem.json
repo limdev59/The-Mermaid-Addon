@@ -4,26 +4,27 @@
 		"description": {
 			"identifier": "lim:diadem.player",
 			"item": {
-				"lim:eternity_fin": "query.owner_identifier == 'minecraft:player'"
+				"lim:diadem": "query.owner_identifier == 'minecraft:player'"
 			},
 			"materials": {
-				"fin": "glint_nocull"
+				"fin": "entity_alphatest"
 			},
 			"textures": {
-				"fin1": "textures/entity/new_mermaid_fin_default",
-				"fin2": "textures/entity/new_mermaid_fin_red",
-				"fin3": "textures/entity/new_mermaid_fin_orange",
-				"fin4": "textures/entity/new_mermaid_fin_yellow",
-				"fin5": "textures/entity/new_mermaid_fin_green",
-				"fin6": "textures/entity/new_mermaid_fin_light_blue",
-				"fin7": "textures/entity/new_mermaid_fin_blue",
-				"fin8": "textures/entity/new_mermaid_fin_purple",
-				"fin9": "textures/entity/new_mermaid_fin_pink",
-				"fin10": "textures/entity/new_mermaid_fin_white",
-				"fin11": "textures/entity/new_mermaid_fin_black"
+				"fin1": "textures/entity/diadem/default",
+				"fin2": "textures/entity/diadem/red",
+				"fin3": "textures/entity/diadem/orange",
+				"fin4": "textures/entity/diadem/yellow",
+				"fin5": "textures/entity/diadem/green",
+				"fin6": "textures/entity/diadem/light_blue",
+				"fin7": "textures/entity/diadem/blue",
+				"fin8": "textures/entity/diadem/purple",
+				"fin9": "textures/entity/diadem/pink",
+				"fin10": "textures/entity/diadem/white",
+				"fin11": "textures/entity/diadem/black",
+				"fin12": "textures/entity/diadem/gray"
 			},
 			"geometry": {
-				"default": "geometry.mermaid.helmet"
+				"default": "geometry.mermaid.helmet.side_band"
 			},
 			"scripts": {
 				"parent_setup": "variable.helmet_layer_visible = 0.0;"

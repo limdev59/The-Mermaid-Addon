@@ -21,7 +21,8 @@
 				"fin8": "textures/entity/new_mermaid_fin_purple",
 				"fin9": "textures/entity/new_mermaid_fin_pink",
 				"fin10": "textures/entity/new_mermaid_fin_white",
-				"fin11": "textures/entity/new_mermaid_fin_black"
+				"fin11": "textures/entity/new_mermaid_fin_black",
+				"fin12": "textures/entity/new_mermaid_fin_gray"
 			},
 			"geometry": {
 				"default": "geometry.mermaid.boots"

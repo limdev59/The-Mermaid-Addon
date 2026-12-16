@@ -18,14 +18,14 @@
 		"description": "_",
 		"min_engine_version": [
 			1,
-			21,
-			71
+			26,
+			70
 		],
 		"uuid": "9eee71f4-325f-4ad3-b516-b98d8bdeae75",
 		"version": [
 			4,
 			0,
-			2
+			4
 		]
 	},
 	"modules": [
@@ -35,7 +35,7 @@
 			"version": [
 				4,
 				0,
-				2
+				4
 			]
 		},
 		{
@@ -46,7 +46,7 @@
 			"version": [
 				4,
 				0,
-				2
+				4
 			]
 		}
 	],
@@ -56,12 +56,12 @@
 			"version": [
 				4,
 				0,
-				2
+				4
 			]
 		},
 		{
 			"module_name": "@minecraft/server",
-			"version": "2.0.0-beta"
+			"version": "2.12.0"
 		}
 	]
 }
