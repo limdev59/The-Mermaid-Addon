@@ -8,16 +8,25 @@
 					"*": "Material.default"
 				},
 				{
-					"shell": "Material.alpha"
+					"wing": "Material.radiance"
 				},
 				{
-					"mermaid_staff_trim": "Material.trim"
+					"wing2": "Material.radiance"
 				},
 				{
-					"mermaid_staff_shell_facet": "Material.trim"
+					"wing3": "Material.radiance"
 				},
 				{
-					"handle": "Material.trim"
+					"wing4": "Material.radiance"
+				},
+				{
+					"ringneck": "Material.radiance"
+				},
+				{
+					"test": "Material.radiance"
+				},
+				{
+					"shell": "Material.radiance"
 				}
 			],
 			"textures": [
@@ -26,9 +35,6 @@
 			"part_visibility": [
 				{
 					"*": true
-				},
-				{
-					"test": false
 				}
 			]
 		}

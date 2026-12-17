@@ -4,13 +4,11 @@
 		"description": {
 			"identifier": "lim:sea_of_lament",
 			"materials": {
-				"default": "glint_nocull",
-				"alpha": "entity_alphatest",
-				"trim": "entity_alphatest"
+				"default": "entity_alphatest",
+				"radiance": "entity_emissive_alpha_one_sided"
 			},
 			"textures": {
-				"default": "textures/entity/sea_of_lament",
-				"ring": "textures/items/staff_ring"
+				"default": "textures/entity/sea_of_lament_radiance"
 			},
 			"geometry": {
 				"default": "geometry.mermaid.sea_of_lament.visual"
@@ -40,8 +38,7 @@
 				]
 			},
 			"render_controllers": [
-				"controller.render.mermaid_staff_visual",
-				"controller.render.custom_item_ring"
+				"controller.render.mermaid_staff_visual"
 			]
 		}
 	}
